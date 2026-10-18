@@ -1,4 +1,15 @@
 #let rym(body) = text(font: "ryumeus", body)
+// 例文中の日本語(逐語訳): 括弧なし・小さめ
+#let jp(body) = text(size: 0.8em, body)
+// 並列な語の区切り: 網掛けより少し濃い灰色の縦線
+#let sep = h(0.5em) + box(height: 1.1em, baseline: 0.25em, stroke: (left: 0.7pt + luma(150))) + h(0.5em)
+// 派生元/派生語それぞれの塊を囲む大きな括弧
+#let grp(body) = {
+  let br(c) = text(size: 1.5em, fill: luma(90), c)
+  h(0.1em) + box(baseline: 0.1em, br("[") + body + br("]")) + h(0.1em)
+}
+// 例の網掛け
+#let ex(body) = highlight(fill: luma(235), extent: 0.25em, radius: 2pt, body)
 
 #set text(font: ("Noto Sans CJK JP"), lang: "ja", size: 10.5pt)
 #set page(width: 21cm, height: 29.7cm, margin: 2.5cm)
@@ -324,62 +335,62 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 
 　名詞は物・こと・概念などの名称を表す語である。活用はしないが、前置詞や接尾辞と組み合わせて使うことで様々な意味や役割を表現することができる。 \
 　性・数による形の違いはない。特に複数であることを明示したいときは、接頭辞 #rym[zoi-] を付す。 \
-	例：#rym[nek]\[それ\],　#rym[zoinek]\[それら\]
+	例：#rym[nek]#jp[それ],　#rym[zoinek]#jp[それら]
 
 【前置詞による格変化】 \
 　3章1節などで、リュメウス語の文法格の概念について扱った。前述のとおり、格の変化は原則前置詞を用いて行う。前置詞は全て #rym[a-] から始まる。
 
 ◆主格 \
 前置詞を付さない。日本語の「～が」にあたり、文中で主語であることを示す。 \
-例：vak zet～\[だ\] #rym[fometok]\[学生\].　私は学生だ。
+例：vak zet～#jp[だ] #rym[fometok]#jp[学生].　私は学生だ。
 
 ◆対格 \
 前置詞 an を用いる。日本語の「～を」にあたり、目的語であることを示す。 \
-例：#rym[vak]\[私\] #rym[paset]\[食べる\] an #rym[nek]\[それ\].　私はそれを食べる。
+例：#rym[vak]#jp[私] #rym[paset]#jp[食べる] an #rym[nek]#jp[それ].　私はそれを食べる。
 
 ◆向格 \
 前置詞 aof を用いる。日本語の「～へ･に」、英語の「to, for」にあたる。目的点や向かう方向を示す。 \
-例：#rym[nok]\[彼は\] #rym[set]\[行く\] aof vapenon.　彼はヴァペノンへ行く。
+例：#rym[nok]#jp[彼は] #rym[set]#jp[行く] aof vapenon.　彼はヴァペノンへ行く。
 
 ◆奪格 \
 前置詞 aoʃ を用いる。日本語の「～から」、英語の「from」にあたる。出発点や来た方向を示す。 \
-例：#rym[nok]\[彼は\] #rym[sat]\[行った\] aoʃ sonus.　彼はゾヌスから来た。
+例：#rym[nok]#jp[彼は] #rym[sat]#jp[行った] aoʃ sonus.　彼はゾヌスから来た。
 
 ◆地格 \
 前置詞 ap を用いる。日本語の「～で･に」、英語の「at, on, in」にあたる。場所や時刻などを示す。 \
-例：#rym[suk]\[あなたは\] #rym[zet]\[いる\] ap rymeus #rym[foa]\[か？\].　あなたはリュメウスにいるか？
+例：#rym[suk]#jp[あなたは] #rym[zet]#jp[いる] ap rymeus #rym[foa]#jp[〜か？].　あなたはリュメウスにいるか？
 
 ◆具格 \
 前置詞 ant を用いる。日本語の「～で」、英語の「by」にあたる。手段を示す。 \
-例：#rym[vak]\[私\] #rym[set]\[行く\] ant #rym[foirsetek]\[宇宙船\].　私は宇宙船で行く。
+例：#rym[vak]#jp[私] #rym[set]#jp[行く] ant #rym[foirsetek]#jp[宇宙船].　私は宇宙船で行く。
 
 ◆共格 \
 前置詞 air を用いる。日本語「～と」、英語「with」にあたる。随伴者や付帯する条件等を示す。 \
-例：#rym[vak]\[私は\] #rym[set]\[行く\] air #rym[suk]\[あなた\].　私はあなたと一緒に行く。
+例：#rym[vak]#jp[私は] #rym[set]#jp[行く] air #rym[suk]#jp[あなた].　私はあなたと一緒に行く。
 
 ◆因格 \
 前置詞 ak を用いる。日本語の「～によって」、英語の「by」にあたる。受動文において、意味上の主語を示す。 \
-例：#rym[nak]\[それ\] #rym[erpaset]\[食べられる\] ak #rym[vak]\[私\].　それは私によって食べられる。
+例：#rym[nak]#jp[それ] #rym[erpaset]#jp[食べられる] ak #rym[vak]#jp[私].　それは私によって食べられる。
 
 ◆大属格 \
 前置詞 ais を用いる。日本語の「～の」、英語の「of」にあたる。所有や名詞どうしの修飾を示す。 \
-例：#rym[nak]\[これは\] zet～\[だ\] #rym[foirsetek]\[宇宙船\] ais #rym[nok]\[彼\].　これは彼の宇宙船だ。
+例：#rym[nak]#jp[これは] zet～#jp[だ] #rym[foirsetek]#jp[宇宙船] ais #rym[nok]#jp[彼].　これは彼の宇宙船だ。
 
 【その他の変化】 \
 　前項で「大属格」を紹介したが、それとは別に「小属格」というものもある。また、これは格変化ではないが、所有代名詞（「～のもの」という表現）もある。これらは名詞の語末に接尾辞をつけることで表現する。
 
 ◆小属格 \
 接尾辞 #rym[\-is] を用いる。日本語の「～の」にあたる。(※1) (※2) \
-例：#rym[nak]\[これは\] #rym[zet]\[～だ\] #rym[foirsetek]\[宇宙船\] nokis.　これは彼の宇宙船だ。
+例：#rym[nak]#jp[これは] #rym[zet]#jp[～だ] #rym[foirsetek]#jp[宇宙船] nokis.　これは彼の宇宙船だ。
 
 ◆所有代名詞 \
 接尾辞 #rym[\-es] を用いる。「～のもの」という表現。これはただの名詞なので、前置詞や小属格接尾辞と併用できる。 \
-例：#rym[nok]\[彼は\] #rym[pasat]\[食べた\] #rym[an]\[～を\] vakes.　彼は私のものを食べた。
+例：#rym[nok]#jp[彼は] #rym[pasat]#jp[食べた] #rym[an]#jp[〜を] vakes.　彼は私のものを食べた。
 
 (※1) 大属格と小属格の使い分け \
 本質的な機能は変わらないため、単体で使うときはどちらを使ってもよいが、大属格の方がやや所有者側（ais の後の名詞）が強調される。 \
 大小属格の存在は、「～の」にあたる表現を2回以上繰り返して用いるときに、その修飾関係を明示するのに役立つ。 \
-例：#rym[taʃent]\[家\] ais #rym[gok]\[友人\] #rym[vakis]\[私の\]　私の友人の家 \
+例：#rym[taʃent]#jp[家] ais #rym[gok]#jp[友人] #rym[vakis]#jp[私の]　私の友人の家 \
 小属格で先に「私」と「友人」をつなげることで、「〈私の友人〉の〈家〉」という修飾構造であることを明示できる。
 
 (※2) 人称代名詞の小属格 \
@@ -394,19 +405,19 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 
 ◆現在形（基本形） \
 #rym[\-et] で終わる。現在の出来事であることを示す。 \
-例：#rym[vak]\[私\]  paset  #rym[an]\[～を\]  #rym[nek]\[それ\].　私はそれを食べる。
+例：#rym[vak]#jp[私]  paset  #rym[an]#jp[〜を]  #rym[nek]#jp[それ].　私はそれを食べる。
 
 ◆過去形 \
 #rym[\-at] で終わる。過去の出来事であることを示す。 \
-例：#rym[vak]\[私\]  pasat  #rym[an]\[～を\]  #rym[nek]\[それ\].　私はそれを食べた。
+例：#rym[vak]#jp[私]  pasat  #rym[an]#jp[〜を]  #rym[nek]#jp[それ].　私はそれを食べた。
 
 ◆未来形 \
 #rym[\-it] で終わる。未来の予定、確度の高い予想であることを示す。 \
-例：#rym[vak]\[私\]  pasit  #rym[an]\[～を\]  #rym[nek]\[それ\].　私はそれを食べるだろう。
+例：#rym[vak]#jp[私]  pasit  #rym[an]#jp[〜を]  #rym[nek]#jp[それ].　私はそれを食べるだろう。
 
 ◆命令形 \
 #rym[\-ut] で終わる。他者に命じるときに使う。 \
-例：#rym[suk]\[あなた\]  pasut  #rym[an]\[～を\]  #rym[nek]\[それ\].　あなたはそれを食べよ。 \
+例：#rym[suk]#jp[あなた]  pasut  #rym[an]#jp[〜を]  #rym[nek]#jp[それ].　あなたはそれを食べよ。 \
 \# くだけたゾヌス方言では #rym[\-ut] を省略符に置き換えるのも許容
 
 【相】 \
@@ -463,15 +474,15 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 
 ◆終止形 \
 #rym[\-en] で終わる。基本の形。 \
-例：#rym[nak]\[これ\] #rym[zet]\[～だ\] graen.　これは大きい。
+例：#rym[nak]#jp[これ] #rym[zet]#jp[～だ] graen.　これは大きい。
 
 ◆飾名形 \
 #rym[\-in] で終わる。名詞を修飾するときの形。 \
-例：#rym[nok]\[彼\] #rym[paset]\[食べる\] #rym[an]\[～を\] #rym[rof]\[魚\] grain.  彼は大きな魚を食べる。
+例：#rym[nok]#jp[彼] #rym[paset]#jp[食べる] #rym[an]#jp[〜を] #rym[rof]#jp[魚] grain.  彼は大きな魚を食べる。
 
 ◆飾動形 \
 #rym[\-ic] で終わる。名詞以外（動詞・形容詞）を修飾するときの形。 \
-例：#rym[nok]\[彼\] #rym[paset]\[食べる\] graic.　彼は大いに食べる。
+例：#rym[nok]#jp[彼] #rym[paset]#jp[食べる] graic.　彼は大いに食べる。
 
 == 第4節 数詞
 
@@ -646,22 +657,22 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 【機能語を構成する接頭辞】
 
 - #rym[a-]：前置詞であることを表示する。 \
-  例：#rym[an]\[～を\], #rym[aof]\[～へ\], #rym[ant]\[～で\] \
+  例：#ex[#rym[an]#jp[〜を] #sep #rym[aof]#jp[〜へ] #sep #rym[ant]#jp[〜で]] \
 - #rym[ze-]：
 
 【動詞を構成する接頭辞】
 
 - #rym[er-]：動詞に付加され、その動詞を受動態にする。
 
-  例：#rym[erpaset]\[食べられる\] ← #rym[paset]\[食べる\]
+  例：#ex[#grp[#rym[erpaset]#jp[食べられる]] ← #grp[#rym[paset]#jp[食べる]]]
 
 - #rym[ge-]：自動詞に付加され、その動詞を他動詞にする。また、他動詞に付加され、その動詞を使役態にする。
 
-  例：#rym[gebufet]\[止める\] ← #rym[bufet]\[止まる\]
+  例：#ex[#grp[#rym[gebufet]#jp[止める]] ← #grp[#rym[bufet]#jp[止まる]]]
 
 - #rym[erge-]：#rym[er-] と #rym[ge-] の組み合わせ。動詞に付加され、その動詞を受動使役の形にする。
 
-  例：#rym[ergeapset]\[食べさせられる\] ← #rym[paset]\[食べる\]
+  例：#ex[#grp[#rym[ergeapset]#jp[食べさせられる]] ← #grp[#rym[paset]#jp[食べる]]]
 
 - #rym[tic-]：動詞に付加され、その示す行動をもう一度行う、反復するといった意味を与える。
 
@@ -671,56 +682,56 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 【その他の接頭辞】\#つけられる品詞すべてについて例を示す
 
 - #rym[ʃa-]：肯定的な意味が付加される。 \
-  	例：#rym[ʃan]\[はい\], #rym[ʃaiʃ]\[昼間\] \
+  	例：#ex[#rym[ʃan]#jp[はい] #sep #rym[ʃaiʃ]#jp[昼間]] \
 - #rym[mi-]：否定的な意味が付加される。特に動詞、形容詞に付加され、その意味を否定する。
 
-  例：#rym[min]\[いいえ\], #rym[mizet]\[～ではない\] ← #rym[zet]\[～だ\], #rym[migraen]\[大きくない\] ← #rym[graen]\[大きい\]
+  例：#ex[#rym[min]#jp[いいえ] #sep #grp[#rym[mizet]#jp[～ではない]] ← #grp[#rym[zet]#jp[～だ]] #sep #grp[#rym[migraen]#jp[大きくない]] ← #grp[#rym[graen]#jp[大きい]]]
 
 - #rym[be-]：逆の意味が付加される。特に形容詞に付加され、その逆の意味の形容詞を作る。 \
-  	例：#rym[beiʃ]\[夜間\], #rym[begraen]\[小さい\] ← #rym[graen]\[大きい\] \
+  	例：#ex[#rym[beiʃ]#jp[夜間] #sep #grp[#rym[begraen]#jp[小さい]] ← #grp[#rym[graen]#jp[大きい]]] \
 - #rym[h-]：形式的な名詞や不定の名詞であることを示す。
 
-  例：#rym[hek]\[物\], #rym[hok]\[人\]
+  例：#ex[#rym[hek]#jp[物] #sep #rym[hok]#jp[人]]
 
 - #rym[n-]：特定の対象を示す名詞であることを示す。
 
-  例：#rym[nek]\[それ\], #rym[nok]\[その人\]
+  例：#ex[#rym[nek]#jp[それ] #sep #rym[nok]#jp[その人]]
 
   - #rym[na-]：特定の対象が近い場合に使用する。
 
-    例：#rym[nak]\[これ/この人\], #rym[naek]\[これ\], #rym[naok]\[この人\]
+    例：#ex[#rym[nak]#jp[これ/この人] #sep #rym[naek]#jp[これ] #sep #rym[naok]#jp[この人]]
 
   - #rym[ny-]：特定の対象が遠い場合に使用する。
 
-    例：#rym[nyk]\[あれ/あの人\], #rym[nyek]\[あれ\], #rym[nyok]\[あの人\]
+    例：#ex[#rym[nyk]#jp[あれ/あの人] #sep #rym[nyek]#jp[あれ] #sep #rym[nyok]#jp[あの人]]
 
 - #rym[dr-]：疑問詞であることを示す。
 
-  例：#rym[drek]\[何\] ← \-#rym[ek]\[物\], #rym[dren]\[どのような\] ← #rym[\-en]\(形容詞化語尾), #rym[draoʃa]\[なぜ\] ← #rym[aoʃa]\[～だから\]
+  例：#ex[#grp[#rym[drek]#jp[何]] ← #grp[\-#rym[ek]#jp[物]] #sep #grp[#rym[dren]#jp[どのような]] ← #grp[#rym[\-en]\(形容詞化語尾)] #sep #grp[#rym[draoʃa]#jp[なぜ]] ← #grp[#rym[aoʃa]#jp[～だから]]]
 
 - #rym[ky-]：名詞に付加され、男性であることを示す。
 
-  例：#rym[kynok]\[彼\] ← #rym[nok]\[その人\]
+  例：#ex[#grp[#rym[kynok]#jp[彼]] ← #grp[#rym[nok]#jp[その人]]]
 
 - #rym[my-]：名詞に付加され、女性であることを示す。
 
-  例：#rym[mynok]\[彼女\] ← #rym[nok]\[その人\]
+  例：#ex[#grp[#rym[mynok]#jp[彼女]] ← #grp[#rym[nok]#jp[その人]]]
 
 - #rym[gra-]：名詞に付加され、大きいことや大きさに関連することを示す。また動詞や形容詞に付加され、その示す意味を強める。
 
-  例：#rym[grapet]\[～に違いない(強い推量)\] ← #rym[pet]\[～だろう(推量)\]
+  例：#ex[#grp[#rym[grapet]#jp[～に違いない(強い推量)]] ← #grp[#rym[pet]#jp[～だろう(推量)]]]
 
 - #rym[fry-]：名詞に付加され、小さいことを示す。また動詞や形容詞に付加され、その示す意味を強める。
 
-  例：#rym[frypet]\[～かもしれない(弱い推量)\] ← #rym[pet]\[～だろう(推量)\]
+  例：#ex[#grp[#rym[frypet]#jp[～かもしれない(弱い推量)]] ← #grp[#rym[pet]#jp[～だろう(推量)]]]
 
 - #rym[zoi-]：名詞に付加され、その示す対象が複数であることを殊更に強調する。
 
-  例：#rym[zoihok]\[人々\] ← #rym[hok]\[人\]
+  例：#ex[#grp[#rym[zoihok]#jp[人々]] ← #grp[#rym[hok]#jp[人]]]
 
 - #rym[vy-]：時間的・空間的に隣接していることを示す。
 
-  例：#rym[vyfikt]\[直後/次\] ← #rym[fikt]\[後\]
+  例：#ex[#grp[#rym[vyfikt]#jp[直後/次]] ← #grp[#rym[fikt]#jp[後]]]
 
 == 第2節 接尾辞
 
@@ -730,37 +741,37 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 
 - #rym[\-a]：機能語、とりわけ従位接続詞や関係詞などであることを示す。
 
-  例：#rym[zua]\[～ということ\], 
+  例：#ex[#rym[zua]#jp[～ということ]]
 
 - #rym[\-r]：等位接続詞であることを示す。
 
-  例：#rym[ir]\[そして\], #rym[zer]\[すなわち\]
+  例：#ex[#rym[ir]#jp[そして] #sep #rym[zer]#jp[すなわち]]
 
 【名詞を構成する接尾辞】
 
 - #rym[\-k]：名詞であることを示す。
 
-  例：#rym[vak]\[私\]
+  例：#ex[#rym[vak]#jp[私]]
 
   - #rym[\-enk]：形容詞終止形 #rym[\-en] と #rym[\-k] の組み合わせ。形容詞が示す性質を名詞化する。
 
-    例：#rym[graenk]\[大きさ\] ← #rym[graen]\[大きい\]
+    例：#ex[#grp[#rym[graenk]#jp[大きさ]] ← #grp[#rym[graen]#jp[大きい]]]
 
   - #rym[\-ink]：形容詞飾名形 #rym[\-in] と #rym[\-k] の組み合わせ。形容詞が示す性質をもつ物を示す。
 
-    例：#rym[graink]\[大きいもの\] ← #rym[graen]\[大きい\]
+    例：#ex[#grp[#rym[graink]#jp[大きいもの]] ← #grp[#rym[graen]#jp[大きい]]]
 
 - #rym[\-is]：名詞に付加され、小属格であることを示す。
 
-  例：#rym[vakis]\[私の～\]
+  例：#ex[#rym[vakis]#jp[私の～]]
 
 - #rym[\-es]：名詞に付加され、所有代名詞であることを示す。
 
-  例：#rym[vakes]\[私のもの\]
+  例：#ex[#rym[vakes]#jp[私のもの]]
 
 - #rym[\-ek]：物（人物以外の名詞）であることを示す。また、動詞に付加され、それを行うための道具などであることを示す。
 
-  例：#rym[pasetek]\[食器\] ← #rym[paset]\[食べる\], #rym[setek]\[船/乗り物\] ← #rym[set]\[行く\]
+  例：#ex[#grp[#rym[pasetek]#jp[食器]] ← #grp[#rym[paset]#jp[食べる]] #sep #grp[#rym[setek]#jp[船/乗り物]] ← #grp[#rym[set]#jp[行く]]]
 
 - #rym[\-ok]：人物であることを示す。また、動詞に付加され、それを行う人物であることを示す。 \
 - #rym[\-esp]：場所（空間点またはある程度の広さを持った範囲）であることを示す。 \
@@ -775,17 +786,17 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 - #rym[\-aus]/-eus/-eon/-aon/-uks/-am… \
 - #rym[\-rt]：動詞の最後の #rym[\-t] を消去して付加され、動詞が示す行動を名詞化する。
 
-  例：#rym[pasert]\[食事/食べること\] ← #rym[paset]\[食べる\]
+  例：#ex[#grp[#rym[pasert]#jp[食事/食べること]] ← #grp[#rym[paset]#jp[食べる]]]
 
 - #rym[\-nt]：動詞の最後の #rym[\-t] を消去して付加され、動詞が示す行動の対象（対格によって表示される対象）を示す。
 
-  例：#rym[pasent]\[食べ物\] ← #rym[paset]\[食べる\]
+  例：#ex[#grp[#rym[pasent]#jp[食べ物]] ← #grp[#rym[paset]#jp[食べる]]]
 
 【動詞を構成する接尾辞】
 
 - #rym[\-it]：動詞の未来形であることを示す。
 
-  例：#rym[pasit]\[食べるだろう\]
+  例：#ex[#rym[pasit]#jp[食べるだろう]]
 
 - #rym[\-et] \
 - #rym[\-at] \
@@ -801,31 +812,31 @@ mynok \[mynók ムュノク\]　彼女(#rym[my-]:女性を示す接頭辞)
 
 - #rym[\-en]：形容詞の終止形であることを示す。
 
-  例：#rym[graen]\[大きい\]
+  例：#ex[#rym[graen]#jp[大きい]]
 
 - #rym[\-in]：形容詞の飾名形であることを示す。
 
-  例：#rym[grain]\[大きな\]
+  例：#ex[#rym[grain]#jp[大きな]]
 
 - #rym[\-ic]：形容詞の飾動形であることを示す。
 
-  例：#rym[graic]\[大いに\]
+  例：#ex[#rym[graic]#jp[大いに]]
 
 - #rym[\-aen], #rym[\-ain], #rym[\-aic]：名詞または動詞に付加され、「まるでそのようである」という示す形容詞を作る。
 
-  例：#rym[cepenk]\[速さ\] #rym[kaʃain]\[光のような\] ← #rym[kaʃ]\[光\], cepenk #rym[sapetain]\[歩くような\] ← #rym[sapet]\[歩く\]
+  例：#ex[#grp[#rym[cepenk]#jp[速さ] #rym[kaʃain]#jp[光のような]] ← #grp[#rym[kaʃ]#jp[光]] #sep #grp[cepenk #rym[sapetain]#jp[歩くような]] ← #grp[#rym[sapet]#jp[歩く]]]
 
 - #rym[\-ren], #rym[\-rin], #rym[\-ric]：動詞に付加され、「そうするに値する」という形容詞を作る。
 
-  例：#rym[tapetren]\[見るに値する\] ← #rym[tapet]\[見る\]
+  例：#ex[#grp[#rym[tapetren]#jp[見るに値する]] ← #grp[#rym[tapet]#jp[見る]]]
 
 - #rym[\-ten], #rym[\-tin], #rym[\-tic]：動詞に付加され、「そうする傾向にある」という形容詞を作る。
 
-  例：#rym[varetten]\[燃えやすい\] ← #rym[varet]\[燃える\]
+  例：#ex[#grp[#rym[varetten]#jp[燃えやすい]] ← #grp[#rym[varet]#jp[燃える]]]
 
 - #rym[\-cen], #rym[\-tin], #rym[\-tic]：動詞に付加され、「そうすることができる」という形容詞を作る。
 
-  例：#rym[pasetcen]\[食べられる\] ← #rym[paset]\[食べる\]
+  例：#ex[#grp[#rym[pasetcen]#jp[食べられる]] ← #grp[#rym[paset]#jp[食べる]]]
 
 #line(length: 100%)
 

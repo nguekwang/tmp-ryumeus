@@ -1,8 +1,8 @@
 #let rym-raw(body) = text(font: "rymeusian", size: 1.4em, body)
 
-// 日本語文に埋め込むリュメウス文字は前後に半角スペースを入れて区切る。
+// 日本語文に埋め込むリュメウス文字は前後に半角スペースを入れて区切り、直後に括弧書きでラテン文字転写を添える。
 // 対訳グリッド等、単独で組む場合は rym-raw をそのまま使う
-#let rym(body) = [ #rym-raw(body) ]
+#let rym(body) = [ #rym-raw(body);(#body) ]
 
 // 例文の逐語訳(3段目の日本語)は括弧で囲まず、詰まって見えないよう本文より一回り小さく組む
 #let gloss-size = 0.85em
@@ -82,7 +82,7 @@
   })
   grid(
     columns: (auto,) * cols,
-    inset: (x, y) => (left: if x == 0 { 0pt } else { 0.8em }, right: if x == cols - 1 { 0pt } else { 0.8em }, y: 0.5em),
+    inset: (x, y) => (left: if x == 0 { 0pt } else { 0.8em }, right: if x == cols - 1 { 0pt } else { 0.8em }, y: 0pt),
     align: center,
     ..breaks.map(i => grid.vline(x: i + 1, stroke: sep-stroke)),
     ..range(cols).map(i => stack3(flat.at(i * 2), flat.at(i * 2 + 1))),
@@ -141,7 +141,7 @@
 
   let row = grid(
     columns: (auto,) * cells.len(),
-    inset: (x, y) => (left: if x == 0 { 0pt } else { 0.8em }, right: if x == cells.len() - 1 { 0pt } else { 0.8em }, y: 0.5em),
+    inset: (x, y) => (left: if x == 0 { 0pt } else { 0.8em }, right: if x == cells.len() - 1 { 0pt } else { 0.8em }, y: 0pt),
     align: horizon,
     ..breaks.map(b => grid.vline(x: b, stroke: sep-stroke)),
     ..cells.map(it => if it.at(0) == "group" { wrow(it.at(1)) } else { it.at(1) }),
@@ -169,7 +169,8 @@
   it
 }
 
-#set text(font: ("Noto Sans CJK JP"), lang: "ja", size: 10.5pt)
+// Noto Sans CJK JP に無い IPA 記号(ɛ ɔ ʃ ɾ ʔ ː 等)は Noto Sans で補う(fonts/ に同梱)
+#set text(font: ("Noto Sans CJK JP", "Noto Sans"), lang: "ja", size: 10.5pt)
 #set page(
   width: 21cm, height: 29.7cm, margin: (top: 1.8cm, bottom: 1.8cm, left: 1.2cm, right: 1.2cm),
   header: context {
@@ -464,9 +465,14 @@ h \[ : \], \[ ʔ \]　場合によって発音が3種類ある。
 // 音節の区切り字は「/」。アクセントのある音節は、リュメウス語表記・カタカナ表記の両方で太字にする
 音節の区切りとアクセントの位置の例を示す。「/」は音節の区切りを、太字はアクセントのある音節（カタカナ表記ではアクセントのある箇所）を表す。
 
-paset → pa/#strong[set]　\[pase’t\]　パ#strong[ゼー]ト　食べる（動詞） \
-ʃtarsert → #strong[ʃta]/rsert　\[ʃta’rserdt\]　シュ#strong[ター]ルゼルト　行進 \
-zoihok → zoih/#strong[ok]　\[zoi:o’k\]　ツォイー#strong[オ]ク　人々（#rym[zoi-] は複数を表す接頭辞）
+#example-box1(1, 3, 3, grid(
+  columns: 4,
+  column-gutter: 1.2em,
+  row-gutter: 0.8em,
+  [paset → pa/#strong[set]], [\[pase’t\]], [パ#strong[ゼー]ト], [食べる（動詞）],
+  [ʃtarsert → #strong[ʃta]/rsert], [\[ʃta’rserdt\]], [シュ#strong[ター]ルゼルト], [行進],
+  [zoihok → zoih/#strong[ok]], [\[zoi:o’k\]], [ツォイー#strong[オ]ク], [人々（#rym[zoi-] は複数を表す接頭辞）],
+))
 
 === *\-表記と発音の規則-*
 
@@ -586,7 +592,7 @@ zoihok → zoih/#strong[ok]　\[zoi:o’k\]　ツォイー#strong[オ]ク　人�
 // くだけたゾヌス方言では #rym[\-ut] を省略符に置き換えるのも許容
 
 【相】 \
-　必要に応じ、時制を示す語末 #rym[\-et]/at/it/ut の直前に接尾辞を挿入することで、相（動作の変化の局面や状態）を表現できる。
+　必要に応じ、時制を示す語末 #rym[\-et]/#rym[\-at]/#rym[\-it]/#rym[\-ut] の直前に接尾辞を挿入することで、相（動作の変化の局面や状態）を表現できる。
 
 ◆未然相 \
 接尾辞 #rym[\-auk-] を用いる。起こりそうなことを示す。 \
@@ -743,7 +749,7 @@ zoihok → zoih/#strong[ok]　\[zoi:o’k\]　ツォイー#strong[オ]ク　人�
 #example(4, 4, 18, [あなたはそれを食べよ。], "suk", "あなた", "pasut", "食べよ", "an", "を", "nek.", "それ")
 
 4-2. 相 \
-必要に応じ、時制を示す語末 #rym[\-et]/at/it/ut の直前に接尾辞を挿入することで、相（動作の変化の局面みたいなもの）を表現できる。
+必要に応じ、時制を示す語末 #rym[\-et]/#rym[\-at]/#rym[\-it]/#rym[\-ut] の直前に接尾辞を挿入することで、相（動作の変化の局面みたいなもの）を表現できる。
 
 ◆未然相 \
 接尾辞 #rym[\-auk-] を用いる。起こりそうなことを示す。 \

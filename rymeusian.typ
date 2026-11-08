@@ -99,9 +99,13 @@
 // 3段スタックの塊を囲む大きな括弧（中身の高さに合わせて伸びる）。
 // 括弧の伸縮には数式の lr() を使うが、そのままでは中身まで数式用の書体になるので
 // 本文の書体・サイズを明示して囲み直す
-#let big-paren(body) = context {
-  let (f, sz, w, st) = (text.font, text.size, text.weight, text.style)
-  $lr(( #text(font: f, size: sz, weight: w, style: st, body) ))$
+// 括弧なし版(rymeusian-noparen.pdf)は `--input noparen=true` を付けてコンパイルする
+#let noparen = sys.inputs.at("noparen", default: "false") == "true"
+#let big-paren(body) = if noparen { body } else {
+  context {
+    let (f, sz, w, st) = (text.font, text.size, text.weight, text.style)
+    $lr(( #text(font: f, size: sz, weight: w, style: st, body) ))$
+  }
 }
 
 // 連続する語の塊を横に並べ、ひとつの大きな括弧で囲む

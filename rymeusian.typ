@@ -122,7 +122,7 @@
 // 派生関係(← / →)や並列を挟んだ単語列。parts の各要素は (word, gloss) の配列か、
 // "←" "→" のような矢印、あるいは並列の区切り ","。
 // 連続する語の塊はまとめて1つの大きな括弧で囲み、矢印はそのまま残す。
-// ただし括弧を付けるのは派生後の語だけで、派生元の語（"←" の直後、"→" の直前の塊）には付けない。
+// ただし括弧を付けるのは派生元の語（"←" の直後、"→" の直前の塊）だけで、派生後の語や矢印のない語には付けない。
 // "," は文字としては出さず、網掛けより少し濃い灰色の縦線に置き換える
 #let ichain(..parts) = {
   let items = ()
@@ -145,7 +145,7 @@
       if it.at(1) == "→" and k > 0 and items.at(k - 1).at(0) == "group" { source.push(k - 1) }
     }
   }
-  items = items.enumerate().map(((k, it)) => if it.at(0) == "group" { ("group", it.at(1), not source.contains(k)) } else { it })
+  items = items.enumerate().map(((k, it)) => if it.at(0) == "group" { ("group", it.at(1), source.contains(k)) } else { it })
 
   let cells = ()
   let breaks = ()

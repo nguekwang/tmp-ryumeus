@@ -108,17 +108,21 @@
   }
 }
 
-// 連続する語の塊を横に並べ、ひとつの大きな括弧で囲む
-#let wrow(ws) = big-paren(grid(
-  columns: (auto,) * ws.len(),
-  column-gutter: 0.8em,
-  align: horizon,
-  ..ws.map(p => stack3(p.at(0), p.at(1))),
-))
+// 連続する語の塊を横に並べる。paren が true のときはひとつの大きな括弧で囲む
+#let wrow(ws, paren: true) = {
+  let g = grid(
+    columns: (auto,) * ws.len(),
+    column-gutter: 0.8em,
+    align: horizon,
+    ..ws.map(p => stack3(p.at(0), p.at(1))),
+  )
+  if paren { big-paren(g) } else { g }
+}
 
 // 派生関係(← / →)や並列を挟んだ単語列。parts の各要素は (word, gloss) の配列か、
 // "←" "→" のような矢印、あるいは並列の区切り ","。
 // 連続する語の塊はまとめて1つの大きな括弧で囲み、矢印はそのまま残す。
+// ただし括弧を付けるのは派生後の語だけで、派生元の語（"←" の直後、"→" の直前の塊）には付けない。
 // "," は文字としては出さず、網掛けより少し濃い灰色の縦線に置き換える
 #let ichain(..parts) = {
   let items = ()
@@ -133,6 +137,16 @@
   }
   if buf.len() > 0 { items.push(("group", buf)) }
 
+  // 派生元の塊を探す。"A ← B" の B と "B → A" の B が派生元
+  let source = ()
+  for (k, it) in items.enumerate() {
+    if it.at(0) == "arrow" {
+      if it.at(1) == "←" and k + 1 < items.len() and items.at(k + 1).at(0) == "group" { source.push(k + 1) }
+      if it.at(1) == "→" and k > 0 and items.at(k - 1).at(0) == "group" { source.push(k - 1) }
+    }
+  }
+  items = items.enumerate().map(((k, it)) => if it.at(0) == "group" { ("group", it.at(1), not source.contains(k)) } else { it })
+
   let cells = ()
   let breaks = ()
   for it in items {
@@ -144,7 +158,7 @@
     inset: (x, y) => (left: if x == 0 { 0pt } else { 0.8em }, right: if x == cells.len() - 1 { 0pt } else { 0.8em }, y: 0pt),
     align: horizon,
     ..breaks.map(b => grid.vline(x: b, stroke: sep-stroke)),
-    ..cells.map(it => if it.at(0) == "group" { wrow(it.at(1)) } else { it.at(1) }),
+    ..cells.map(it => if it.at(0) == "group" { wrow(it.at(1), paren: it.at(2)) } else { it.at(1) }),
   )
   // 語数が多い例文は1行に収まらず括弧や区切り線が重なるので、はみ出す分だけ縮小する
   layout(space => {

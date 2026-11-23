@@ -73,19 +73,43 @@
 
 // ..items は (word, gloss) のペアをフラットに並べたもの：w1, g1, w2, g2, ...
 // 語の末尾が「,」のところが並列の切れ目で、「,」は出さずに縦線で区切る
+// 構文ラベルの下線（太めの薄い線）
+#let role-stroke-fill = luma(185)
+
+// roles: 構文ラベル。(最初の語の番号, 最後の語の番号, ラベル) の配列で、番号は0始まり。
+// 指定すると単語の下に1段足し、その範囲いっぱいに下線を引いて、中央にラベルを書く
 #let wgrid(..items) = {
   let flat = items.pos()
+  let roles = items.named().at("roles", default: ())
   let cols = int(flat.len() / 2)
   let breaks = range(cols).filter(i => {
     let w = flat.at(i * 2)
     type(w) == str and w.ends-with(",")
   })
+  let role-cells = ()
+  let x = 0
+  for (a, b, label) in roles {
+    while x < a { role-cells.push(grid.cell[]); x += 1 }
+    role-cells.push(grid.cell(
+      colspan: b - a + 1,
+      inset: (left: if a == 0 { 0pt } else { 0.25em }, right: if b == cols - 1 { 0pt } else { 0.25em }, top: 0.7em, bottom: 0pt),
+      {
+        // place した線は列幅の計算に入らないので、単語の間隔を広げずに範囲いっぱいへ伸びる
+        place(top + left, block(width: 100%, height: 3pt, fill: role-stroke-fill))
+        v(3pt + 0.3em)
+        gloss("", "[" + label + "]")
+      },
+    ))
+    x = b + 1
+  }
+  while roles.len() > 0 and x < cols { role-cells.push(grid.cell[]); x += 1 }
   grid(
     columns: (auto,) * cols,
     inset: (x, y) => (left: if x == 0 { 0pt } else { 0.8em }, right: if x == cols - 1 { 0pt } else { 0.8em }, y: 0pt),
     align: center,
     ..breaks.map(i => grid.vline(x: i + 1, stroke: sep-stroke)),
     ..range(cols).map(i => stack3(flat.at(i * 2), flat.at(i * 2 + 1))),
+    ..role-cells,
   )
 }
 
@@ -558,12 +582,12 @@
 
 - \[主格補語\] → \[述語\] → \[その他の補語\] .
 
-#example(2, 2, 1, [私はそれを食べる。 \ \[主格補語\]　\[述語\]　\[対格補語\]], "vak", "私は", "paset", "食べる", "an", "を", "nek.", "それ")
+#example(2, 2, 1, [私はそれを食べる。], "vak", "私は", "paset", "食べる", "an", "を", "nek.", "それ", roles: ((0, 0, "主格補語"), (1, 1, "述語"), (2, 3, "対格補語")))
 
 　なお、文のどの部分がどの構成単位にあたるかは見た目から識別できるため、この語順に従わねば文が成立しないということはなく、ある程度自由に組み替えてよい。たとえば、特に強調したい補語がある場合に、それを文頭に出すことでそれを表現することができる。 \
 　また、既知の情報や文脈上必要ない情報をもった構成単位は省略してもよい。
 
-#example(2, 2, 2, [私は食べる。 \ \[述語\]　\[主格補語\] \ ※「あなたはそれをどうするのか？」という質問に対して], "paset", "食べる", "vak.", "私は")
+#example(2, 2, 2, [私は食べる。 \ ※「あなたはそれをどうするのか？」という質問に対して], "paset", "食べる", "vak.", "私は", roles: ((0, 0, "述語"), (1, 1, "主格補語")))
 
 　文は意味の面からも3種類に分類することができ、それぞれ肯定文、否定文、疑問文と呼ばれる。
 

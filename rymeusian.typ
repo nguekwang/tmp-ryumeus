@@ -77,7 +77,7 @@
 #let role-stroke-fill = luma(185)
 
 // roles: 構文ラベル。(最初の語の番号, 最後の語の番号, ラベル) の配列で、番号は0始まり。
-// 指定すると単語の下に1段足し、その範囲いっぱいに下線を引いて、中央にラベルを書く
+// 指定すると単語の下に1段足し、その範囲いっぱいに下線を引いて、中央にピル型のラベルを置く
 #let wgrid(..items) = {
   let flat = items.pos()
   let roles = items.named().at("roles", default: ())
@@ -97,7 +97,8 @@
         // place した線は列幅の計算に入らないので、単語の間隔を広げずに範囲いっぱいへ伸びる
         place(top + left, block(width: 100%, height: 3pt, fill: role-stroke-fill))
         v(3pt + 0.3em)
-        gloss("", "[" + label + "]")
+        // ラベルは左右が半円のピル型(角の丸みは高さの50%)。色は下線と同じ
+        box(fill: role-stroke-fill, radius: 50%, inset: (x: 0.7em, y: 0.25em), text(size: gloss-size, label))
       },
     ))
     x = b + 1
